@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PepePad</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ RAIL ═══ -->
+  <header class="rail">
+    <div class="rail__left">
+      <div class="rail__logo">PW</div>
+      <span class="rail__sep">/</span>
+      <span class="rail__product">PEPEPAD</span>
+    </div>
+    <div class="rail__center">WORKSTATION</div>
+    <div class="rail__right">
+      <time class="rail__clock" id="clock">00:00</time>
+      <div class="rail__dot" id="statusDot"></div>
+    </div>
+  </header>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body">
+
+    <!-- Recent Stack -->
+    <nav class="stack">
+      <div class="stack__tab stack__tab--active stack__tab--welcome">
+        <span class="stack__dot"></span>
+      </div>
+      <div class="stack__tab">
+        <span class="stack__dot"></span>
+      </div>
+      <div class="stack__tab">
+        <span class="stack__dot"></span>
+      </div>
+    </nav>
+
+    <!-- Surface -->
+    <main class="surface">
+      <div class="surface__edge surface__edge--cyan"></div>
+      <div class="surface__edge surface__edge--magenta"></div>
+      <div class="surface__noise"></div>
+
+      <div class="surface__corners">
+        <span class="crn crn--tl"></span>
+        <span class="crn crn--tr"></span>
+        <span class="crn crn--bl"></span>
+        <span class="crn crn--br"></span>
+      </div>
+
+      <div class="surface__empty" id="emptyState">
+        <div class="rings">
+          <div class="rings__item rings__item--cyan"></div>
+          <div class="rings__item rings__item--magenta"></div>
+          <div class="rings__flash"></div>
+        </div>
+        <p class="surface__hint">Tap anywhere or use the Dock</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══ DOCK ═══ -->
+  <footer class="dock">
+    <div class="dock__block">
+      <span class="dock__line dock__line--cyan"></span>
+      <div class="dock__info">
+        <span class="dock__name">Flow</span>
+        <span class="dock__state dock__state--live">A c t i v e</span>
+      </div>
+    </div>
+    <div class="dock__block">
+      <span class="dock__line dock__line--magenta"></span>
+      <div class="dock__info">
+        <span class="dock__name">Library</span>
+        <span class="dock__state">R e a d y</span>
+      </div>
+    </div>
+    <div class="dock__block">
+      <span class="dock__line dock__line--lavender"></span>
+      <div class="dock__info">
+        <span class="dock__name">Pepe</span>
+        <span class="dock__state">E m p t y</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
