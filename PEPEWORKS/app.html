@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PepePad</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP RAIL -->
+  <header class="rail">
+    <div class="rail__left">
+      <div class="rail__logo">PW</div>
+      <span class="rail__sep">/</span>
+      <span class="rail__product">PEPEPAD</span>
+    </div>
+
+    <div class="rail__center">LIVE FEED</div>
+
+    <div class="rail__right">
+      <time class="rail__clock" id="clock">00:00</time>
+      <div class="rail__dot" id="statusDot" aria-label="PepePad active"></div>
+    </div>
+  </header>
+
+  <!-- ALWAYS-OPEN MAIN PEPEPAD -->
+  <main class="pepepad-main" id="mainWorkspace">
+
+    <!-- LEFT SUBSYSTEM ENTRANCES -->
+    <aside class="entrance-column entrance-column--left" aria-label="Subsystem entrances">
+
+      <button class="entrance entrance--calendar" data-workspace="Calendar">
+        <span class="entrance__tag">SUBSYSTEM 01</span>
+        <span class="calendar-dial" aria-hidden="true">
+          <span class="calendar-dial__hand calendar-dial__hand--hour"></span>
+          <span class="calendar-dial__hand calendar-dial__hand--minute"></span>
+          <span class="calendar-dial__core"></span>
+        </span>
+        <span class="entrance__name">Calendar</span>
+        <span class="entrance__slot">temporary asset slot</span>
+      </button>
+
+      <button class="entrance entrance--library" data-workspace="Library">
+        <span class="entrance__tag">SUBSYSTEM 02</span>
+        <span class="archive-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="entrance__name">Library</span>
+        <span class="entrance__slot">temporary asset slot</span>
+      </button>
+
+      <button class="entrance entrance--later" data-workspace="The Later">
+        <span class="entrance__tag">SUBSYSTEM 03</span>
+        <span class="vault-mark" aria-hidden="true">
+          <span class="vault-mark__ring"></span>
+          <span class="vault-mark__cross"></span>
+          <span class="vault-mark__core"></span>
+        </span>
+        <span class="entrance__name">The Later</span>
+        <span class="entrance__slot">cryogenic vault asset slot</span>
+      </button>
+
+    </aside>
+
+    <!-- CENTER: PEPE FLOW IS THE MAIN -->
+    <section class="flow-workspace">
+      <div class="panel-heading">
+        <div>
+          <span class="panel-heading__eyebrow">PRIMARY WORKSPACE</span>
+          <h1 class="panel-heading__title">Pepe Flow</h1>
+        </div>
+        <span class="panel-heading__code">FLOW / 001</span>
+      </div>
+
+      <div class="flow-canvas">
+        <div class="flow-canvas__grid"></div>
+
+        <div class="rings" aria-hidden="true">
+          <div class="rings__item rings__item--cyan"></div>
+          <div class="rings__item rings__item--magenta"></div>
+          <div class="rings__flash"></div>
+        </div>
+
+        <div class="flow-canvas__slot">
+          <span>FLOW BLOCK AREA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: PEPENOTE + BUILDER ENTRANCE -->
+    <aside class="right-column">
+
+      <section class="note-workspace">
+        <div class="panel-heading panel-heading--compact">
+          <div>
+            <span class="panel-heading__eyebrow">LIVE OUTPUT</span>
+            <h2 class="panel-heading__title panel-heading__title--small">PepeNote</h2>
+          </div>
+          <span class="panel-heading__code">NOTE / LIVE</span>
+        </div>
+
+        <div class="note-canvas" aria-label="PepeNote output area">
+          <div class="note-canvas__line"></div>
+          <div class="note-canvas__line"></div>
+          <div class="note-canvas__line"></div>
+          <div class="note-canvas__line note-canvas__line--short"></div>
+        </div>
+      </section>
+
+      <button class="entrance entrance--builder" data-workspace="Builder">
+        <span class="entrance__tag">SUBSYSTEM 04</span>
+        <span class="builder-mark" aria-hidden="true">
+          <span class="builder-mark__rail"></span>
+          <span class="builder-mark__node builder-mark__node--one"></span>
+          <span class="builder-mark__node builder-mark__node--two"></span>
+          <span class="builder-mark__node builder-mark__node--three"></span>
+        </span>
+        <span class="entrance__name">Builder</span>
+        <span class="entrance__slot">fabrication asset slot</span>
+      </button>
+
+    </aside>
+  </main>
+
+  <!-- SUBSYSTEM PLACEHOLDER WORKSPACE -->
+  <section class="subsystem-view" id="subsystemView" aria-live="polite">
+    <button class="subsystem-view__back" id="backButton">← Return to PepePad</button>
+
+    <div class="subsystem-view__content">
+      <span class="panel-heading__eyebrow">SUBSYSTEM WORKSPACE</span>
+      <h2 class="subsystem-view__title" id="subsystemTitle">Library</h2>
+
+      <div class="subsystem-view__asset">
+        <span id="subsystemAssetLabel">TEMPORARY ASSET SLOT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM SYSTEM RAIL -->
+  <footer class="dock">
+    <span class="dock__label">PEPE WORKS</span>
+    <span class="dock__line"></span>
+    <span class="dock__label" id="locationLabel">MAIN WORKSPACE</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

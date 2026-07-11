@@ -1,0 +1,61 @@
+const clock = document.getElementById("clock");
+const statusDot = document.getElementById("statusDot");
+const mainWorkspace = document.getElementById("mainWorkspace");
+const subsystemView = document.getElementById("subsystemView");
+const subsystemTitle = document.getElementById("subsystemTitle");
+const subsystemAssetLabel = document.getElementById("subsystemAssetLabel");
+const backButton = document.getElementById("backButton");
+const locationLabel = document.getElementById("locationLabel");
+const entranceButtons = document.querySelectorAll("[data-workspace]");
+
+const assetLabels = {
+  "Calendar": "CALENDAR / TIME CONSOLE ASSET SLOT",
+  "Library": "LIBRARY / ARCHIVE ASSET SLOT",
+  "The Later": "THE LATER / CRYOGENIC VAULT ASSET SLOT",
+  "Builder": "BUILDER / FABRICATION ASSET SLOT"
+};
+
+function updateClock() {
+  const now = new Date();
+
+  clock.textContent = now.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function openSubsystem(name) {
+  subsystemTitle.textContent = name;
+  subsystemAssetLabel.textContent = assetLabels[name] || "TEMPORARY ASSET SLOT";
+  locationLabel.textContent = name.toUpperCase();
+
+  mainWorkspace.classList.add("is-hidden");
+  subsystemView.classList.add("active");
+  document.title = `${name} — PepePad`;
+}
+
+function returnToMain() {
+  subsystemView.classList.remove("active");
+  mainWorkspace.classList.remove("is-hidden");
+  locationLabel.textContent = "MAIN WORKSPACE";
+  document.title = "PepePad";
+}
+
+entranceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    openSubsystem(button.dataset.workspace);
+  });
+});
+
+backButton.addEventListener("click", returnToMain);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && subsystemView.classList.contains("active")) {
+    returnToMain();
+  }
+});
+
+statusDot.title = "PepePad active";
+
+updateClock();
+setInterval(updateClock, 1000);
