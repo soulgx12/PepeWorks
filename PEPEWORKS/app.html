@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PepePad</title>
+  <title>PepePad — Official Color System</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <!-- TOP RAIL -->
+  <!-- =========================================================
+       TOP RAIL
+       ========================================================= -->
   <header class="rail">
     <div class="rail__left">
       <div class="rail__logo">PW</div>
@@ -24,7 +29,9 @@
     </div>
   </header>
 
-  <!-- ALWAYS-OPEN MAIN PEPEPAD -->
+  <!-- =========================================================
+       MAIN PEPEPAD SHELL
+       ========================================================= -->
   <main class="pepepad-main" id="mainWorkspace">
 
     <!-- LEFT SUBSYSTEM ENTRANCES -->
@@ -38,7 +45,7 @@
           <span class="calendar-dial__core"></span>
         </span>
         <span class="entrance__name">Calendar</span>
-        <span class="entrance__slot">temporary asset slot</span>
+        <span class="entrance__slot">status mint accent</span>
       </button>
 
       <button class="entrance entrance--library" data-workspace="Library">
@@ -47,7 +54,7 @@
           <i></i><i></i><i></i><i></i>
         </span>
         <span class="entrance__name">Library</span>
-        <span class="entrance__slot">temporary asset slot</span>
+        <span class="entrance__slot">electric violet accent</span>
       </button>
 
       <button class="entrance entrance--later" data-workspace="The Later">
@@ -58,12 +65,12 @@
           <span class="vault-mark__core"></span>
         </span>
         <span class="entrance__name">The Later</span>
-        <span class="entrance__slot">cryogenic vault asset slot</span>
+        <span class="entrance__slot">warning amber accent</span>
       </button>
 
     </aside>
 
-    <!-- CENTER: PEPE FLOW IS THE MAIN -->
+    <!-- CENTER: PEPEFLOW -->
     <section class="flow-workspace">
       <div class="panel-heading">
         <div>
@@ -83,12 +90,12 @@
         </div>
 
         <div class="flow-canvas__slot">
-          <span>FLOW BLOCK AREA</span>
+          <span>pepe cyan accent</span>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: PEPENOTE + BUILDER ENTRANCE -->
+    <!-- RIGHT: PEPENOTE + BUILDER -->
     <aside class="right-column">
 
       <section class="note-workspace">
@@ -117,13 +124,15 @@
           <span class="builder-mark__node builder-mark__node--three"></span>
         </span>
         <span class="entrance__name">Builder</span>
-        <span class="entrance__slot">fabrication asset slot</span>
+        <span class="entrance__slot">electric violet + magenta accent</span>
       </button>
 
     </aside>
   </main>
 
-  <!-- SUBSYSTEM PLACEHOLDER WORKSPACE -->
+  <!-- =========================================================
+       SUBSYSTEM VIEW (Dynamic)
+       ========================================================= -->
   <section class="subsystem-view" id="subsystemView" aria-live="polite">
     <button class="subsystem-view__back" id="backButton">← Return to PepePad</button>
 
@@ -131,16 +140,328 @@
       <span class="panel-heading__eyebrow">SUBSYSTEM WORKSPACE</span>
       <h2 class="subsystem-view__title" id="subsystemTitle">Library</h2>
 
-      <div class="subsystem-view__asset">
-        <span id="subsystemAssetLabel">TEMPORARY ASSET SLOT</span>
+      <!-- Demo content: shows accent as icon + border only -->
+      <div style="display:flex;flex-direction:column;gap:16px;flex:1;">
+
+        <div class="demo-card demo-card--violet" id="subsystemDemoCard">
+          <div class="demo-card__icon demo-card__icon--violet" id="subsystemDemoIcon">◆</div>
+          <div class="demo-card__label" id="subsystemDemoLabel">Library Subsystem</div>
+          <div class="demo-card__sub">Accent color: Electric Violet — used for icons, borders, hover states, and section indicators only. Main surfaces remain Void / Midnight / Deep Panel.</div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary btn-sm">Primary Action</button>
+          <button class="btn-secondary btn-sm">Secondary</button>
+          <button class="btn-destructive btn-sm">Delete</button>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- BOTTOM SYSTEM RAIL -->
+  <!-- =========================================================
+       COLOR SYSTEM REFERENCE VIEW
+       ========================================================= -->
+  <section class="subsystem-view" id="colorSystemView" aria-live="polite">
+    <button class="subsystem-view__back" id="closeColorSystemBtn">← Return to PepePad</button>
+
+    <div class="subsystem-view__content" style="overflow-y:auto;">
+
+      <!-- ============ HEADER ============ -->
+      <div style="margin-bottom:24px;">
+        <span class="panel-heading__eyebrow">APPROVED / PEPE</span>
+        <h2 class="subsystem-view__title" style="font-size:clamp(28px,4vw,52px);margin-bottom:6px;">Official Color System</h2>
+        <p style="color:var(--text-secondary);font-size:12px;line-height:1.5;margin:0;">
+          All subsystem colors are <strong style="color:var(--text-primary);">accents only</strong>.
+          Main surfaces remain Void, Midnight, and Deep Panel.
+          No department may create additional permanent colors without approval.
+        </p>
+      </div>
+
+      <!-- ============ ACCENT STRIP ============ -->
+      <div class="accent-strip" style="margin-bottom:28px;">
+        <div class="accent-strip__segment" style="background:var(--pepe-cyan);"></div>
+        <div class="accent-strip__segment" style="background:var(--signal-magenta);"></div>
+        <div class="accent-strip__segment" style="background:var(--electric-violet);"></div>
+        <div class="accent-strip__segment" style="background:var(--status-mint);"></div>
+        <div class="accent-strip__segment" style="background:var(--warning-amber);"></div>
+        <div class="accent-strip__segment" style="background:var(--critical-coral);"></div>
+      </div>
+
+      <!-- ============ FOUNDATION ============ -->
+      <div class="section-label">Core Foundation Colors</div>
+      <div class="swatch-grid" style="margin-bottom:28px;">
+        <div class="swatch">
+          <div class="swatch__color" style="background:#080B16;color:#9AA6C2;">Void</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Void</div>
+            <div class="swatch__hex">#080B16</div>
+            <div class="swatch__usage">Main app background, deepest interface areas, outer shell, negative space</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#101629;color:#9AA6C2;">Midnight</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Midnight</div>
+            <div class="swatch__hex">#101629</div>
+            <div class="swatch__usage">Main panels, navigation, sidebar backgrounds, large surfaces</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#161D35;color:#9AA6C2;">Deep Panel</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Deep Panel</div>
+            <div class="swatch__hex">#161D35</div>
+            <div class="swatch__usage">Raised cards, active workspaces, input groups, secondary panels</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#283252;color:#9AA6C2;">Grid Line</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Grid Line</div>
+            <div class="swatch__hex">#283252</div>
+            <div class="swatch__usage">Borders, dividers, rails, input outlines, inactive panel edges</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#F3F6FF;color:#080B16;">Terminal White</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Terminal White</div>
+            <div class="swatch__hex">#F3F6FF</div>
+            <div class="swatch__usage">Primary text, active labels, important values, main headings</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#9AA6C2;color:#080B16;">Cool Gray</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Cool Gray</div>
+            <div class="swatch__hex">#9AA6C2</div>
+            <div class="swatch__usage">Secondary text, descriptions, supporting labels, metadata</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#606B86;color:#080B16;">Muted Gray</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Muted Gray</div>
+            <div class="swatch__hex">#606B86</div>
+            <div class="swatch__usage">Disabled controls, placeholder text, inactive labels, low-priority info</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ IDENTITY ============ -->
+      <div class="section-label">Primary Identity Colors</div>
+      <div class="swatch-grid" style="margin-bottom:28px;">
+        <div class="swatch">
+          <div class="swatch__color" style="background:#18D6F2;color:#080B16;">Pepe Cyan</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Pepe Cyan</div>
+            <div class="swatch__hex">#18D6F2</div>
+            <div class="swatch__usage">Primary operating accent. PepeFlow, active navigation, primary actions, focus states.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#FF3DAE;color:#080B16;">Signal Magenta</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Signal Magenta</div>
+            <div class="swatch__hex">#FF3DAE</div>
+            <div class="swatch__usage">Secondary identity. PepeNote, generated output, active result states.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#8B5CF6;color:#F3F6FF;">Electric Violet</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Electric Violet</div>
+            <div class="swatch__hex">#8B5CF6</div>
+            <div class="swatch__usage">Creation/configuration. Builder, PepeLibrary, editing modes, advanced settings.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ STATUS ============ -->
+      <div class="section-label">Status Colors</div>
+      <div class="swatch-grid" style="margin-bottom:28px;">
+        <div class="swatch">
+          <div class="swatch__color" style="background:#49E2A8;color:#080B16;">Status Mint</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Status Mint</div>
+            <div class="swatch__hex">#49E2A8</div>
+            <div class="swatch__usage">Success, completed, connected, ready, confirmed, Calendar accents.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#FFB84D;color:#080B16;">Warning Amber</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Warning Amber</div>
+            <div class="swatch__hex">#FFB84D</div>
+            <div class="swatch__usage">Pending, deferred, attention required, The Later, non-critical warnings.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#FF5E72;color:#F3F6FF;">Critical Coral</div>
+          <div class="swatch__info">
+            <div class="swatch__name">Critical Coral</div>
+            <div class="swatch__hex">#FF5E72</div>
+            <div class="swatch__usage">Errors, failed actions, critical alerts, destructive actions, delete confirmations.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SUBSYSTEM ASSIGNMENTS ============ -->
+      <div class="section-label">Subsystem Color Assignments</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:28px;">
+
+        <div class="demo-card demo-card--cyan">
+          <div class="demo-card__icon demo-card__icon--cyan">⏵</div>
+          <div class="demo-card__label">PepeFlow</div>
+          <div class="demo-card__sub">Pepe Cyan — Active work, guided decisions, operational movement.</div>
+        </div>
+
+        <div class="demo-card demo-card--magenta">
+          <div class="demo-card__icon demo-card__icon--magenta">◆</div>
+          <div class="demo-card__label">PepeNote</div>
+          <div class="demo-card__sub">Signal Magenta — Generated output, final documentation, active note state.</div>
+        </div>
+
+        <div class="demo-card demo-card--mint">
+          <div class="demo-card__icon demo-card__icon--mint">◷</div>
+          <div class="demo-card__label">Calendar</div>
+          <div class="demo-card__sub">Status Mint — Time, scheduling, readiness, upcoming actions.</div>
+        </div>
+
+        <div class="demo-card demo-card--violet">
+          <div class="demo-card__icon demo-card__icon--violet">◈</div>
+          <div class="demo-card__label">PepeLibrary</div>
+          <div class="demo-card__sub">Electric Violet — Knowledge, reference material, stored information.</div>
+        </div>
+
+        <div class="demo-card demo-card--amber">
+          <div class="demo-card__icon demo-card__icon--amber">◉</div>
+          <div class="demo-card__label">The Later</div>
+          <div class="demo-card__sub">Warning Amber — Deferred work, pending items, intentional postponement.</div>
+        </div>
+
+        <div class="demo-card demo-card--violet">
+          <div class="demo-card__icon demo-card__icon--violet">⊞</div>
+          <div class="demo-card__label">Builder</div>
+          <div class="demo-card__sub">Electric Violet — Creation, editing, configuration, system construction. Magenta during active editing.</div>
+        </div>
+
+        <div class="demo-card demo-card--cyan">
+          <div class="demo-card__icon demo-card__icon--cyan">◉</div>
+          <div class="demo-card__label">Live Feed</div>
+          <div class="demo-card__sub">Pepe Cyan — System activity, communication, facility status.</div>
+        </div>
+
+      </div>
+
+      <!-- ============ BUTTON SYSTEM ============ -->
+      <div class="section-label">Button System</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:28px;">
+
+        <div>
+          <div style="color:var(--text-secondary);font-size:10px;margin-bottom:8px;letter-spacing:0.06em;">PRIMARY ACTION — Pepe Cyan bg, Void text</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary">Continue</button>
+            <button class="btn-primary">Generate</button>
+            <button class="btn-primary">Confirm</button>
+            <button class="btn-primary">Insert into Note</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="color:var(--text-secondary);font-size:10px;margin-bottom:8px;letter-spacing:0.06em;">SECONDARY ACTION — Deep Panel bg, Grid Line border</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-secondary">Cancel</button>
+            <button class="btn-secondary">Skip</button>
+            <button class="btn-secondary">Save Draft</button>
+            <button class="btn-secondary btn-sm">Compact</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="color:var(--text-secondary);font-size:10px;margin-bottom:8px;letter-spacing:0.06em;">DESTRUCTIVE ACTION — Critical Coral border / bg</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-destructive">Delete</button>
+            <button class="btn-destructive btn-destructive--solid">Remove Permanently</button>
+            <button class="btn-destructive btn-sm">Reset</button>
+            <button class="btn-destructive btn-destructive--solid btn-sm">Destroy</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="color:var(--text-secondary);font-size:10px;margin-bottom:8px;letter-spacing:0.06em;">SUBSYSTEM BUTTONS — Identity colors</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary btn-magenta">PepeNote</button>
+            <button class="btn-primary btn-violet">Library</button>
+            <button class="btn-primary btn-mint">Calendar</button>
+            <button class="btn-primary btn-amber">The Later</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============ STATUS INDICATORS ============ -->
+      <div class="section-label">Status Indicators</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;">
+
+        <span class="status-badge status-badge--success">
+          <span class="status-dot status-dot--success"></span>
+          Connected
+        </span>
+
+        <span class="status-badge status-badge--warning">
+          <span class="status-dot status-dot--warning"></span>
+          Pending
+        </span>
+
+        <span class="status-badge status-badge--error">
+          <span class="status-dot status-dot--error"></span>
+          Failed
+        </span>
+
+        <span class="status-badge status-badge--info">
+          <span class="status-dot status-dot--active"></span>
+          Active
+        </span>
+
+        <span class="status-badge" style="background:rgba(96,107,134,0.1);color:var(--muted-gray);border:1px solid rgba(96,107,134,0.2);">
+          <span class="status-dot status-dot--muted"></span>
+          Offline
+        </span>
+
+      </div>
+
+      <!-- ============ GLOW RULE ============ -->
+      <div class="section-label">Glow — Controlled & Functional</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;">
+        <div class="glow-cyan" style="width:40px;height:40px;border-radius:4px;background:var(--deep-panel);border:1px solid var(--pepe-cyan);"></div>
+        <div class="glow-magenta" style="width:40px;height:40px;border-radius:4px;background:var(--deep-panel);border:1px solid var(--signal-magenta);"></div>
+        <div class="glow-violet" style="width:40px;height:40px;border-radius:4px;background:var(--deep-panel);border:1px solid var(--electric-violet);"></div>
+        <div class="glow-mint" style="width:40px;height:40px;border-radius:4px;background:var(--deep-panel);border:1px solid var(--status-mint);"></div>
+        <div class="glow-amber" style="width:40px;height:40px;border-radius:4px;background:var(--deep-panel);border:1px solid var(--warning-amber);"></div>
+        <div class="glow-coral" style="width:40px;height:40px;border-radius:4px;background:var(--deep-panel);border:1px solid var(--critical-coral);"></div>
+      </div>
+
+      <!-- ============ COLOR APPLICATION RULE ============ -->
+      <div class="divider"></div>
+      <p style="color:var(--text-muted);font-size:10px;line-height:1.6;text-align:center;letter-spacing:0.03em;">
+        Subsystem colors are accents — not full-panel paint. Use for icons, active underlines, one border edge, status lights, hover states, selected states, section title markers, and limited glow.<br />
+        <strong style="color:var(--text-secondary);">If everything glows, nothing matters.</strong>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BOTTOM DOCK
+       ========================================================= -->
   <footer class="dock">
     <span class="dock__label">PEPE WORKS</span>
-    <span class="dock__line"></span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <button id="openColorSystemBtn" class="btn-primary btn-sm" style="padding:5px 12px;font-size:8px;letter-spacing:0.15em;min-height:26px;">COLOR SYSTEM</button>
+      <span class="dock__line"></span>
+    </div>
     <span class="dock__label" id="locationLabel">MAIN WORKSPACE</span>
   </footer>
 
