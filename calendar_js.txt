@@ -1,0 +1,63 @@
+// PEPECALENDAR PATCH
+(() => {
+  const grid = document.getElementById('calendarGrid');
+  const title = document.getElementById('calendarTitle');
+  if (!grid || !title) return;
+
+  let current = new Date();
+
+  function render() {
+    grid.innerHTML = '';
+
+    const y = current.getFullYear();
+    const m = current.getMonth();
+
+    title.textContent = current.toLocaleString([], {
+      month: 'long',
+      year: 'numeric'
+    });
+
+    const first = new Date(y, m, 1).getDay();
+    const days = new Date(y, m + 1, 0).getDate();
+
+    for (let i = 0; i < 42; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'calendar-day';
+
+      const n = i - first + 1;
+      if (n > 0 && n <= days) {
+        cell.textContent = n;
+      }
+
+      grid.appendChild(cell);
+    }
+
+    const picker = document.getElementById('calendarPicker');
+    if (picker) {
+      picker.value = `${y}-${String(m + 1).padStart(2, '0')}`;
+    }
+  }
+
+  document.getElementById('calendarPrev')?.addEventListener('click', () => {
+    current.setMonth(current.getMonth() - 1);
+    render();
+  });
+
+  document.getElementById('calendarNext')?.addEventListener('click', () => {
+    current.setMonth(current.getMonth() + 1);
+    render();
+  });
+
+  document.getElementById('calendarToday')?.addEventListener('click', () => {
+    current = new Date();
+    render();
+  });
+
+  document.getElementById('calendarPicker')?.addEventListener('change', (e) => {
+    const [yy, mm] = e.target.value.split('-').map(Number);
+    current = new Date(yy, mm - 1, 1);
+    render();
+  });
+
+  render();
+})();
