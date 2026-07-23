@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PepePad.OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ LIVE FEED TICKER ============ -->
+  <div class="ticker" id="ticker">
+    <div class="ticker__label">
+      <span class="ticker__dot"></span> LIVE FEED
+    </div>
+    <div class="ticker__track">
+      <div class="ticker__scroll" id="tickerScroll"><!-- JS populates --></div>
+    </div>
+  </div>
+
+  <!-- ============ TOP NAV ============ -->
+  <header class="rail">
+    <div class="rail__left">
+      <span class="rail__logo">
+        <span class="rail__logo-p">PEPE</span><span class="rail__logo-pad">PAD</span>
+      </span>
+    </div>
+    <nav class="rail__nav" id="mainNav">
+      <button class="rail__tab is-active" data-view="flow">Flow</button>
+      <button class="rail__tab" data-view="notes">Notes</button>
+      <button class="rail__tab" data-view="builder">Builder</button>
+      <button class="rail__tab" data-view="archives">Archives</button>
+      <button class="rail__tab" data-view="later">The Later</button>
+      <button class="rail__tab" data-view="arcadia">Arcadia</button>
+    </nav>
+    <div class="rail__right">
+      <span class="rail__clock" id="clock">--:-- --</span>
+      <span class="rail__status"><span class="rail__status-dot"></span>ONLINE</span>
+    </div>
+  </header>
+
+  <!-- ============ MAIN WORKSPACE ============ -->
+  <main class="workspace">
+
+    <!-- LEFT DOCK -->
+    <aside class="dock dock--left">
+
+      <button class="asset asset--archives" data-open="archives" title="Open PepeArchives">
+        <div class="asset__art">
+          <!-- Archives cabinet asset (svg, borderless) -->
+          <svg viewBox="0 0 160 180" class="asset__svg">
+            <defs>
+              <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1c2440"/>
+                <stop offset="100%" stop-color="#0c0f1e"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="10" width="120" height="160" rx="6" fill="url(#archGrad)" stroke="#3fe0ff" stroke-width="2"/>
+            <line x1="20" y1="55" x2="140" y2="55" stroke="#3fe0ff" stroke-width="1.5" opacity="0.6"/>
+            <line x1="20" y1="100" x2="140" y2="100" stroke="#3fe0ff" stroke-width="1.5" opacity="0.6"/>
+            <line x1="20" y1="145" x2="140" y2="145" stroke="#3fe0ff" stroke-width="1.5" opacity="0.6"/>
+            <rect x="72" y="28" width="16" height="6" rx="3" fill="#3fe0ff"/>
+            <rect x="72" y="73" width="16" height="6" rx="3" fill="#ff3fd8"/>
+            <rect x="72" y="118" width="16" height="6" rx="3" fill="#3fe0ff"/>
+            <rect x="72" y="158" width="16" height="6" rx="3" fill="#3fe0ff"/>
+          </svg>
+        </div>
+        <span class="asset__label">PepeArchives</span>
+        <span class="asset__sub">Calendar · Resources · Docs</span>
+      </button>
+
+      <button class="asset asset--later" data-open="later" title="Open The Later">
+        <div class="asset__art">
+          <!-- Vault asset (svg, borderless) -->
+          <svg viewBox="0 0 160 160" class="asset__svg">
+            <circle cx="80" cy="80" r="70" fill="#140b22" stroke="#ff3fd8" stroke-width="2"/>
+            <circle cx="80" cy="80" r="52" fill="none" stroke="#3fe0ff" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="80" cy="80" r="14" fill="none" stroke="#ff3fd8" stroke-width="3"/>
+            <line x1="80" y1="14" x2="80" y2="34" stroke="#ff3fd8" stroke-width="3"/>
+            <line x1="80" y1="126" x2="80" y2="146" stroke="#ff3fd8" stroke-width="3"/>
+            <line x1="14" y1="80" x2="34" y2="80" stroke="#ff3fd8" stroke-width="3"/>
+            <line x1="126" y1="80" x2="146" y2="80" stroke="#ff3fd8" stroke-width="3"/>
+            <rect x="72" y="72" width="16" height="16" rx="2" fill="#ff3fd8"/>
+          </svg>
+        </div>
+        <span class="asset__label">The Later</span>
+        <span class="asset__sub">Callback Vault</span>
+      </button>
+
+    </aside>
+
+    <!-- CENTER: PEPEFLOW -->
+    <section class="stage" id="view-flow">
+      <div class="stage__header">
+        <div class="stage__eyebrow">PRIMARY WORKSPACE</div>
+        <h1 class="stage__title">Pepe Flow</h1>
+        <div class="stage__meta" id="flowMeta">No call context set</div>
+      </div>
+
+      <div class="flow__context">
+        <div class="ctx-field">
+          <label>Health Plan</label>
+          <select id="selPlan">
+            <option value="">Select…</option>
+            <option>Triple-S</option>
+            <option>Acme Health Plan</option>
+            <option>MMM</option>
+          </select>
+        </div>
+        <div class="ctx-field">
+          <label>Caller Type</label>
+          <select id="selCallerType">
+            <option value="">Select…</option>
+            <option>Member</option>
+            <option>3rd Party</option>
+            <option>Triple-S Rep</option>
+          </select>
+        </div>
+        <div class="ctx-field" id="onBehalfWrap" style="display:none;">
+          <label>On Behalf Of</label>
+          <select id="selOnBehalf">
+            <option value="">Select…</option>
+            <option>Member</option>
+            <option>3rd Party</option>
+          </select>
+        </div>
+        <div class="ctx-field">
+          <label>Reason</label>
+          <select id="selReason">
+            <option value="">Select…</option>
+            <option>Balance Inquiry</option>
+            <option>Order Placement</option>
+            <option>Card Issue</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flow__body" id="flowBody">
+        <div class="flow__empty">
+          <div class="flow__pulse"></div>
+          <p>Select a Health Plan, Caller Type, and Reason to load the workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT DOCK -->
+    <aside class="dock dock--right">
+      <div class="notes-panel" id="view-notes">
+        <div class="notes-panel__head">
+          <span class="notes-panel__title">Pepe Notes</span>
+          <span class="notes-panel__meta" id="noteMeta">0 chars · empty</span>
+        </div>
+        <textarea class="notes-panel__body" id="noteBody" placeholder="Notes will assemble here as you work the call…"></textarea>
+        <div class="notes-panel__actions">
+          <button class="btn btn--green" id="btnCopyNote">Copy Note</button>
+          <button class="btn btn--red" id="btnClearNote">Clear</button>
+        </div>
+      </div>
+
+      <button class="asset asset--builder" data-open="builder" title="Open PepeBuilder">
+        <div class="asset__art">
+          <svg viewBox="0 0 160 120" class="asset__svg">
+            <rect x="10" y="70" width="140" height="10" fill="#241a3a"/>
+            <rect x="20" y="20" width="16" height="50" fill="#0c0f1e" stroke="#3fe0ff" stroke-width="1.5"/>
+            <rect x="45" y="30" width="16" height="40" fill="#0c0f1e" stroke="#ff3fd8" stroke-width="1.5"/>
+            <rect x="70" y="15" width="16" height="55" fill="#0c0f1e" stroke="#3fe0ff" stroke-width="1.5"/>
+            <circle cx="28" cy="45" r="4" fill="#3fe0ff"/>
+            <circle cx="53" cy="50" r="4" fill="#ff3fd8"/>
+            <circle cx="78" cy="42" r="4" fill="#3fe0ff"/>
+            <rect x="100" y="40" width="45" height="30" rx="3" fill="#0c0f1e" stroke="#ff3fd8" stroke-width="1.5"/>
+            <line x1="106" y1="50" x2="138" y2="50" stroke="#3fe0ff" stroke-width="1.5"/>
+            <line x1="106" y1="58" x2="128" y2="58" stroke="#3fe0ff" stroke-width="1.5" opacity="0.6"/>
+          </svg>
+        </div>
+        <span class="asset__label">PepeBuilder</span>
+        <span class="asset__sub">Configure Plans · Reasons · Actions</span>
+      </button>
+    </aside>
+  </main>
+
+  <!-- ============ MODALS ============ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <button class="modal__close" id="modalClose">Close</button>
+      <div class="modal__content" id="modalContent"><!-- injected --></div>
+    </div>
+  </div>
+
+  <div class="mist" id="mistOverlay"></div>
+
+  <footer class="statusbar">
+    <span>USER: <strong id="statusUser">CSR</strong></span>
+    <span>SYSTEM: <strong class="ok">OPERATIONAL</strong></span>
+    <span id="callCounter">CALLS TODAY: 0</span>
+    <span id="statusRight">PEPEPAD OS · v0.1</span>
+  </footer>
+
+<script src="ticker-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
