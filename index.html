@@ -102,21 +102,11 @@
       <div class="flow__context">
         <div class="ctx-field">
           <label>Health Plan</label>
-          <select id="selPlan">
-            <option value="">Select…</option>
-            <option>Triple-S</option>
-            <option>Acme Health Plan</option>
-            <option>MMM</option>
-          </select>
+          <select id="selPlan"><option value="">Select…</option></select>
         </div>
         <div class="ctx-field">
           <label>Caller Type</label>
-          <select id="selCallerType">
-            <option value="">Select…</option>
-            <option>Member</option>
-            <option>3rd Party</option>
-            <option>Triple-S Rep</option>
-          </select>
+          <select id="selCallerType"><option value="">Select…</option></select>
         </div>
         <div class="ctx-field" id="onBehalfWrap" style="display:none;">
           <label>On Behalf Of</label>
@@ -128,13 +118,12 @@
         </div>
         <div class="ctx-field">
           <label>Reason</label>
-          <select id="selReason">
-            <option value="">Select…</option>
-            <option>Balance Inquiry</option>
-            <option>Order Placement</option>
-            <option>Card Issue</option>
-          </select>
+          <select id="selReason"><option value="">Select a plan first…</option></select>
         </div>
+      </div>
+
+      <div class="flow__context">
+        <button class="btn btn--ghost" id="btnOpenBuilderFromFlow" style="flex:none; padding:8px 16px; font-size:12px;">Open PepeBuilder to edit this config →</button>
       </div>
 
       <div class="flow__body" id="flowBody">

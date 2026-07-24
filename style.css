@@ -372,6 +372,100 @@ select, textarea, input{ font-family: inherit; }
 .btn--red{ background: var(--red); color: #1a0d29; }
 .btn--red:hover{ box-shadow: 0 0 16px rgba(255,84,112,0.6); }
 
+.modal--wide{ width: min(920px, 94vw); }
+
+/* ---------------- BUILDER UI ---------------- */
+.builder-section{
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.builder-section:first-of-type{ border-top: none; padding-top: 4px; }
+.builder-section__head{
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.builder-section__hint{
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 8px;
+}
+.builder-subhead{
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 14px 0 8px;
+}
+.builder-empty{ font-size: 12px; color: var(--ink-dim); margin: 6px 0; }
+
+.chip-list{ display:flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip{
+  display:inline-flex; align-items:center; gap: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 8px 6px 14px;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s ease;
+}
+.chip:hover{ border-color: var(--cyan); }
+.chip.is-active{ border-color: var(--pink); box-shadow: 0 0 10px rgba(255,63,216,0.3); color: var(--pink); }
+.chip__x{
+  background: transparent;
+  border: none;
+  color: var(--ink-dim);
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 50%;
+}
+.chip__x:hover{ color: var(--red); }
+
+.builder-add-row{
+  display:flex;
+  gap: 8px;
+}
+.builder-add-row input, .builder-add-row select{
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  flex: 1;
+}
+.builder-add-row select{ flex: 0 0 130px; }
+
+.builder-field-row{
+  display:flex; align-items:center; gap: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.builder-field-row__label{ flex: 1; }
+.builder-field-row__type{
+  font-size: 10px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
 /* ---------------- MODAL ---------------- */
 .modal-overlay{
   position: fixed; inset: 0;
